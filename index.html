@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Réseau Alien Species Corse</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- NAVIGATION MOBILE-FIRST                                       -->
+<!-- ============================================================ -->
+<nav class="navbar" id="navbar">
+    <div class="nav-brand">
+        <img src="reduit_logo_composante_recherche_SPE.png" alt="Université de Corse – SPE" class="nav-logo">
+        <span class="nav-title">Alien Species</span>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <i class="fas fa-bars"></i>
+    </button>
+    <div class="nav-links" id="navLinks">
+        <a href="#accueil" data-i18n="nav_home">Accueil</a>
+        <a href="#about" data-i18n="nav_about">Qui sommes-nous ?</a>
+        <a href="#observer" data-i18n="nav_report">Signaler</a>
+        <a href="#signalements" data-i18n="nav_sightings">Signalements</a>
+        <a href="#inscription" data-i18n="nav_register">S'inscrire</a>
+        <button class="lang-btn" id="langToggle" title="Switch language">
+            <i class="fas fa-globe"></i> <span id="langLabel">EN</span>
+        </button>
+    </div>
+</nav>
+
+<!-- ============================================================ -->
+<!-- HERO / ACCUEIL                                                -->
+<!-- ============================================================ -->
+<section class="hero" id="accueil">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <div class="hero-logos">
+            <img src="reduit_logo_composante_recherche_SPE.png" alt="Université de Corse – SPE" class="hero-logo">
+            <img src="OEC.gif" alt="Office de l'Environnement de la Corse" class="hero-logo">
+            <img src="plongee.jpg" alt="FFESSM Corse" class="hero-logo hero-logo-round">
+        </div>
+        <h1 data-i18n="hero_title">Réseau Alien Species Corse</h1>
+        <p class="hero-subtitle" data-i18n="hero_subtitle">Réseau collaboratif de surveillance des espèces marines invasives en Méditerranée</p>
+        <div class="hero-actions">
+            <a href="#observer" class="btn btn-primary btn-lg pulse-btn">
+                <i class="fas fa-binoculars"></i> <span data-i18n="hero_report">Signaler une observation !</span>
+            </a>
+            <a href="#about" class="btn btn-outline btn-lg">
+                <i class="fas fa-info-circle"></i> <span data-i18n="hero_learn">En savoir plus</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- QUI SOMMES-NOUS ?                                             -->
+<!-- ============================================================ -->
+<section class="section" id="about">
+    <div class="container">
+        <h2 class="section-title" data-i18n="about_title">Qui sommes-nous ?</h2>
+        
+        <div class="about-grid">
+            <div class="about-card">
+                <div class="about-icon"><i class="fas fa-water"></i></div>
+                <h3 data-i18n="about_mission_title">Notre Mission</h3>
+                <p data-i18n="about_mission_text">Le Réseau Alien a pour vocation de recenser les espèces marines venues d'autres mers et océans, et considérées comme invasives en Méditerranée. Mis en place conjointement par l'Université de Corse, l'Office de l'Environnement de la Corse (OEC) et le comité régional de la FFESSM, notre réseau s'appuie sur la science participative pour surveiller et comprendre la progression de ces espèces exotiques envahissantes (EEE).</p>
+            </div>
+            
+            <div class="about-card">
+                <div class="about-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                <h3 data-i18n="about_threat_title">La Menace</h3>
+                <p data-i18n="about_threat_text">Le principal vecteur de diffusion de ces espèces est l'activité humaine. Véritable autoroute des mers chaudes, le canal de Suez constitue une porte d'entrée privilégiée vers la Méditerranée. Les eaux de ballastage des navires et les ancrages sont autant de moyens de transport pour ces envahisseurs. Faune ou flore, l'expansion de certaines espèces peut impacter directement les ressources et avoir des conséquences dramatiques sur l'écosystème et sur l'activité humaine.</p>
+            </div>
+            
+            <div class="about-card">
+                <div class="about-icon"><i class="fas fa-users"></i></div>
+                <h3 data-i18n="about_partners_title">Nos Partenaires</h3>
+                <div class="partners-logos">
+                    <div class="partner">
+                        <img src="reduit_logo_composante_recherche_SPE.png" alt="Université de Corse – SPE">
+                        <span>Université de Corse – UMR SPE</span>
+                    </div>
+                    <div class="partner">
+                        <img src="OEC.gif" alt="OEC">
+                        <span>Office de l'Environnement de la Corse</span>
+                    </div>
+                    <div class="partner">
+                        <img src="plongee.jpg" alt="FFESSM">
+                        <span>FFESSM Corse – Commission Bio</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-card">
+                <div class="about-icon"><i class="fas fa-fish"></i></div>
+                <h3 data-i18n="about_ffessm_title">La Commission Bio FFESSM</h3>
+                <p data-i18n="about_ffessm_text">La FFESSM structure l'observation de la vie sous-marine à travers sa Commission Environnement et Biologie. Elle propose des stages de découverte, des collaborations avec les scientifiques, et des formations diplômantes (FB1, FB2, FB3 & INBS). En Corse, l'équipe d'animation est pilotée par Daniel Buron (Président, référent DORIS), Karine Lerissel (Vice-présidente) et Marjorie Dupré-Poiget (Suppléante, référente CROMIS).</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SIGNALER UNE OBSERVATION                                      -->
+<!-- ============================================================ -->
+<section class="section section-dark" id="observer">
+    <div class="container">
+        <h2 class="section-title" data-i18n="report_title">🚨 Signaler une observation d'alien !</h2>
+        <p class="section-subtitle" data-i18n="report_subtitle">Vous avez observé une espèce marine invasive ? Aidez-nous à la documenter !</p>
+
+        <form id="observationForm" class="obs-form" novalidate>
+            <!-- ÉTAPE 1 : Identité -->
+            <div class="form-step active" data-step="1">
+                <div class="step-header">
+                    <span class="step-number">1</span>
+                    <h3 data-i18n="step1_title">Votre identité</h3>
+                </div>
+                <div class="form-group">
+                    <label for="obs_nom" data-i18n="label_lastname">Nom *</label>
+                    <input type="text" id="obs_nom" name="nom" required placeholder="Votre nom">
+                </div>
+                <div class="form-group">
+                    <label for="obs_prenom" data-i18n="label_firstname">Prénom *</label>
+                    <input type="text" id="obs_prenom" name="prenom" required placeholder="Votre prénom">
+                </div>
+                <div class="form-group">
+                    <label for="obs_email" data-i18n="label_email">Email *</label>
+                    <input type="email" id="obs_email" name="email" required placeholder="votre@email.com">
+                </div>
+                <button type="button" class="btn btn-primary btn-next" data-i18n="btn_next">Suivant <i class="fas fa-arrow-right"></i></button>
+            </div>
+
+            <!-- ÉTAPE 2 : Localisation -->
+            <div class="form-step" data-step="2">
+                <div class="step-header">
+                    <span class="step-number">2</span>
+                    <h3 data-i18n="step2_title">Localisation de l'observation</h3>
+                </div>
+                <div class="form-group">
+                    <button type="button" class="btn btn-gps" id="gpsBtn">
+                        <i class="fas fa-crosshairs"></i> <span data-i18n="btn_gps">Utiliser ma position GPS</span>
+                    </button>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="obs_lat" data-i18n="label_lat">Latitude *</label>
+                        <input type="number" id="obs_lat" name="latitude" step="any" required placeholder="ex: 42.1534">
+                    </div>
+                    <div class="form-group">
+                        <label for="obs_lon" data-i18n="label_lon">Longitude *</label>
+                        <input type="number" id="obs_lon" name="longitude" step="any" required placeholder="ex: 9.1098">
+                    </div>
+                </div>
+                <div id="mapContainer" class="map-container">
+                    <div id="map"></div>
+                </div>
+                <p class="map-hint" data-i18n="map_hint"><i class="fas fa-hand-pointer"></i> Vous pouvez aussi cliquer sur la carte pour positionner votre observation</p>
+                <div class="form-nav">
+                    <button type="button" class="btn btn-outline btn-prev" data-i18n="btn_prev"><i class="fas fa-arrow-left"></i> Précédent</button>
+                    <button type="button" class="btn btn-primary btn-next" data-i18n="btn_next">Suivant <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- ÉTAPE 3 : Espèce -->
+            <div class="form-step" data-step="3">
+                <div class="step-header">
+                    <span class="step-number">3</span>
+                    <h3 data-i18n="step3_title">Identification de l'espèce</h3>
+                </div>
+                <div class="form-group">
+                    <label for="obs_genre" data-i18n="label_genus">Genre *</label>
+                    <input type="text" id="obs_genre" name="genre" required placeholder="ex: Caulerpa" class="italic-input">
+                </div>
+                <div class="form-group">
+                    <label for="obs_espece" data-i18n="label_species">Espèce *</label>
+                    <input type="text" id="obs_espece" name="espece" required placeholder="ex: cylindracea" class="italic-input">
+                </div>
+                <div class="form-group">
+                    <label for="obs_vernaculaire" data-i18n="label_common">Nom vernaculaire</label>
+                    <input type="text" id="obs_vernaculaire" name="nom_vernaculaire" placeholder="ex: Caulerpe à billes / Grape caulerpa">
+                </div>
+                <div class="form-nav">
+                    <button type="button" class="btn btn-outline btn-prev" data-i18n="btn_prev"><i class="fas fa-arrow-left"></i> Précédent</button>
+                    <button type="button" class="btn btn-primary btn-next" data-i18n="btn_next">Suivant <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- ÉTAPE 4 : Photo & Notes -->
+            <div class="form-step" data-step="4">
+                <div class="step-header">
+                    <span class="step-number">4</span>
+                    <h3 data-i18n="step4_title">Photo & Commentaires</h3>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="label_photos">Photo(s) de l'observation * (obligatoire)</label>
+                    <div class="photo-upload" id="photoUpload">
+                        <input type="file" id="obs_photos" name="photos" accept="image/*" multiple required capture="environment">
+                        <div class="photo-placeholder" id="photoPlaceholder">
+                            <i class="fas fa-camera"></i>
+                            <p data-i18n="photo_placeholder">Appuyez pour prendre ou sélectionner une photo</p>
+                        </div>
+                        <div class="photo-preview" id="photoPreview"></div>
+                    </div>
+                    <p class="field-note" data-i18n="photo_required_note">⚠️ Au moins une photo est obligatoire pour valider le signalement</p>
+                </div>
+                <div class="form-group">
+                    <label for="obs_date" data-i18n="label_date">Date de l'observation *</label>
+                    <input type="date" id="obs_date" name="date_observation" required>
+                </div>
+                <div class="form-group">
+                    <label for="obs_profondeur" data-i18n="label_depth">Profondeur estimée (m)</label>
+                    <input type="number" id="obs_profondeur" name="profondeur" min="0" max="200" placeholder="ex: 5">
+                </div>
+                <div class="form-group">
+                    <label for="obs_notes" data-i18n="label_notes">Notes & Commentaires</label>
+                    <textarea id="obs_notes" name="notes" rows="4" placeholder="Décrivez ce que vous avez observé..."></textarea>
+                </div>
+                <div class="form-nav">
+                    <button type="button" class="btn btn-outline btn-prev" data-i18n="btn_prev"><i class="fas fa-arrow-left"></i> Précédent</button>
+                    <button type="submit" class="btn btn-submit btn-lg">
+                        <i class="fas fa-paper-plane"></i> <span data-i18n="btn_submit">Envoyer le signalement</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Barre de progression -->
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="step-indicators">
+                <span class="step-dot active" data-step="1">1</span>
+                <span class="step-dot" data-step="2">2</span>
+                <span class="step-dot" data-step="3">3</span>
+                <span class="step-dot" data-step="4">4</span>
+            </div>
+        </form>
+
+        <!-- Message de succès -->
+        <div class="success-message" id="successMessage" style="display:none;">
+            <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+            <h3 data-i18n="success_title">Signalement envoyé avec succès !</h3>
+            <p data-i18n="success_text">Merci pour votre contribution à la surveillance des espèces invasives en Méditerranée. Notre équipe examinera votre observation dans les meilleurs délais.</p>
+            <button class="btn btn-primary" id="newObsBtn" data-i18n="btn_new_obs">Nouveau signalement</button>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- DERNIERS SIGNALEMENTS                                         -->
+<!-- ============================================================ -->
+<section class="section" id="signalements">
+    <div class="container">
+        <h2 class="section-title" data-i18n="sightings_title">📍 Derniers signalements</h2>
+        <p class="section-subtitle" data-i18n="sightings_subtitle">Observations récentes d'espèces invasives signalées par notre réseau</p>
+
+        <div class="sightings-grid">
+            <div class="sighting-card">
+                <div class="sighting-image">
+                    <img src="signal-2026-05-11-103324.jpeg" alt="Baie de Santa Giulia – Crabe bleu">
+                    <span class="sighting-badge" data-i18n="sighting_new">Nouveau</span>
+                </div>
+                <div class="sighting-content">
+                    <div class="sighting-species">
+                        <h3>Crabe bleu — <em>Callinectes sapidus</em></h3>
+                    </div>
+                    <p class="sighting-description" data-i18n="sighting1_desc">Entre Porto-Vecchio et Bonifacio, la baie ronde de Santa Giulia, où a été signalée la présence des crabes bleus (<em>Callinectes sapidus</em>).</p>
+                    <div class="sighting-meta">
+                        <span><i class="fas fa-map-marker-alt"></i> 41.5283°N, 9.2705°E</span>
+                        <span><i class="fas fa-calendar"></i> Mai 2026</span>
+                    </div>
+                    <div class="sighting-meta">
+                        <span><i class="fas fa-camera"></i> <span data-i18n="sighting1_credit">Crédit photo : Céline Barrier</span></span>
+                    </div>
+                    <a href="https://www.google.com/maps?q=41.5283,9.2705" target="_blank" class="btn btn-primary btn-sm">
+                        <i class="fas fa-map"></i> <span data-i18n="sighting_map_btn">Voir sur la carte</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- INSCRIPTION                                                   -->
+<!-- ============================================================ -->
+<section class="section section-alt" id="inscription">
+    <div class="container">
+        <h2 class="section-title" data-i18n="register_title">Rejoignez le réseau</h2>
+        <p class="section-subtitle" data-i18n="register_subtitle">Inscrivez-vous pour recevoir les actualités et contribuer au suivi des espèces invasives.</p>
+        
+        <form id="registerForm" class="register-form">
+            <div class="form-group">
+                <label for="reg_nom" data-i18n="label_lastname">Nom *</label>
+                <input type="text" id="reg_nom" name="nom" required>
+            </div>
+            <div class="form-group">
+                <label for="reg_prenom" data-i18n="label_firstname">Prénom *</label>
+                <input type="text" id="reg_prenom" name="prenom" required>
+            </div>
+            <div class="form-group">
+                <label for="reg_email" data-i18n="label_email">Email *</label>
+                <input type="email" id="reg_email" name="email" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">
+                <i class="fas fa-user-plus"></i> <span data-i18n="btn_register">S'inscrire</span>
+            </button>
+        </form>
+
+        <div class="register-success" id="registerSuccess" style="display:none;">
+            <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+            <p data-i18n="register_success">Inscription enregistrée ! Vous recevrez prochainement des nouvelles du réseau.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- FOOTER                                                        -->
+<!-- ============================================================ -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4 data-i18n="footer_contact">Contact</h4>
+                <p><i class="fas fa-user"></i> Céline Barrier</p>
+                <p><i class="fas fa-envelope"></i> barrier_c@univ-corse.fr</p>
+                <p><i class="fas fa-user"></i> Briac Monnier</p>
+                <p><i class="fas fa-envelope"></i> MONNIER_B@univ-corse.fr</p>
+                <p><i class="fas fa-envelope"></i> bio@ffessm-corse.com</p>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer_partners">Partenaires</h4>
+                <div class="footer-logos">
+                    <img src="reduit_logo_composante_recherche_SPE.png" alt="Université de Corse – SPE">
+                    <img src="OEC.gif" alt="OEC">
+                    <img src="plongee.jpg" alt="FFESSM">
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer_links">Liens utiles</h4>
+                <a href="https://doris.ffessm.fr" target="_blank">DORIS</a>
+                <a href="https://bioobs.fr" target="_blank">BioObs</a>
+                <a href="https://www.ffessm.fr" target="_blank">FFESSM</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Réseau Alien Species Corse — Université de Corse / OEC / FFESSM</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ============================================================ -->
+<!-- SCRIPTS                                                       -->
+<!-- ============================================================ -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
